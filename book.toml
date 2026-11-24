@@ -1,0 +1,15 @@
+[book]
+title = "Engineering Management: The First Dirty Dozen"
+authors = ["Marco Sanvido"]
+language = "en"
+src = "src"
+
+[build]
+build-dir = "book"
+
+[output.html]
+default-theme = "light"
+preferred-dark-theme = "navy"
+additional-css = ["theme/custom.css"]
+additional-js = ["theme/mermaid-init.js"]
+site-url = "/eng-managers-handbook/"

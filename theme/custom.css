@@ -1,0 +1,157 @@
+/* Modern styling for Engineering Management: The First Dirty Dozen (mdBook) */
+
+.content main {
+  max-width: 780px;
+  line-height: 1.68;
+}
+
+.content main h1 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-top: 0;
+}
+
+.content main h2 {
+  margin-top: 2.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(128, 128, 128, 0.18);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.content main h3 {
+  margin-top: 1.85rem;
+  font-weight: 600;
+}
+
+/* Landing page hero */
+.book-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: flex-start;
+  margin: 0 0 2.5rem 0;
+}
+
+@media (min-width: 640px) {
+  .book-hero {
+    flex-direction: row;
+    align-items: center;
+    gap: 2.25rem;
+  }
+}
+
+.book-hero__image {
+  max-width: 240px;
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.22);
+}
+
+.book-hero__copy {
+  flex: 1;
+}
+
+.book-hero__copy h1 {
+  margin-top: 0;
+  font-size: 2.1rem;
+  line-height: 1.15;
+}
+
+.book-hero__tagline {
+  font-size: 1.12rem;
+  opacity: 0.85;
+  margin-bottom: 1rem;
+}
+
+.book-hero__meta {
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+/* Part index pages */
+.part-index__eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.8rem;
+  opacity: 0.65;
+  margin-bottom: 0.4rem;
+}
+
+.part-index__lede {
+  font-size: 1.15rem;
+  opacity: 0.88;
+  margin-bottom: 2rem;
+}
+
+/* Callouts & Chapter Highlights */
+.callout {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+  border-left: 4px solid #6366f1;
+  background: rgba(99, 102, 241, 0.07);
+}
+
+.callout-title {
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.5rem;
+}
+
+.callout > p:last-child,
+.callout > ul:last-child {
+  margin-bottom: 0;
+}
+
+.callout-note {
+  border-left-color: #6366f1;
+  background: rgba(99, 102, 241, 0.07);
+}
+.callout-note .callout-title { color: #6366f1; }
+
+.callout-important {
+  border-left-color: #14b8a6;
+  background: rgba(20, 184, 166, 0.08);
+}
+.callout-important .callout-title { color: #0f766e; }
+
+.callout-warning {
+  border-left-color: #ef4444;
+  background: rgba(239, 68, 68, 0.07);
+}
+.callout-warning .callout-title { color: #dc2626; }
+
+.callout-highlight {
+  border-left-color: #f59e0b;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.09), rgba(20, 184, 166, 0.06));
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+}
+.callout-highlight .callout-title { color: #d97706; }
+
+/* Diagrams */
+.mermaid,
+.book-diagram {
+  margin: 1.75rem 0;
+  padding: 1.25rem;
+  background: rgba(248, 250, 252, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 10px;
+  text-align: center;
+  overflow-x: auto;
+}
+
+.book-diagram svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.book-diagram__caption {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: #64748b;
+}
