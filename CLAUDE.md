@@ -1,28 +1,22 @@
 # Engineering Managers Handbook - Assistant Guide
 
 ## Build Commands
-- `./build.sh` - Build and serve Jekyll site locally (Docker-based)
-- Site will be available at http://localhost:4000
+- `./build.sh` or `mdbook serve --open` - Build and serve the mdBook site locally
+- `mdbook build` - Build static HTML output into `./book`
+- Site is available at http://localhost:3000
 
 ## Project Structure
-- Jekyll static site generator with just-the-docs theme
-- Content written in Markdown (.md files)
-- Configuration in _config.yml
+- `book.toml` - mdBook configuration
+- `src/SUMMARY.md` - Book table of contents and chapter order
+- `src/` - Markdown chapters and assets (`foundations/`, `people/`, `delivery/`, `references.md`, `image.webp`)
+- `theme/` - Custom CSS (`custom.css`) and Mermaid renderer (`mermaid-init.js`)
 
 ## Content Guidelines
-- Use proper Markdown syntax with Jekyll front matter
-- Follow existing document structure and organization
-- Use callouts for important information (note, warning, important)
-- Include mermaid diagrams when visualizations are helpful
-
-## Code Style
-- Use kramdown Markdown syntax consistently
-- Follow Jekyll conventions for layouts and includes
-- Disable line numbers in code blocks
-- Enable copy code button for code snippets
+- Use standard CommonMark Markdown syntax (no Jekyll front matter or Liquid tags)
+- Use `<div class="callout callout-note|warning|important|highlight">` for callouts and chapter highlights
+- Include ` ```mermaid ` code blocks when diagrams are helpful
 
 ## Workflow
-- Edit .md files directly to modify content
-- Preview changes locally using build.sh
-- Commit descriptive messages to main branch
-- Site is deployed via GitHub Pages
+- Edit `.md` files under `src/` directly
+- Preview changes locally using `mdbook serve --open`
+- Deployed via GitHub Pages (`.github/workflows/mdbook-gh-pages.yml`)
