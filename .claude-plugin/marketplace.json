@@ -1,0 +1,29 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "eng-managers-handbook",
+  "owner": {
+    "name": "Marco Sanvido",
+    "url": "https://github.com/msanvido"
+  },
+  "description": "Agent skill for Engineering Management: The First Dirty Dozen — a practical handbook for first-line engineering managers at 0-50 engineer startups.",
+  "plugins": [
+    {
+      "name": "eng-managers-handbook",
+      "source": "./",
+      "description": "Answer engineering management questions grounded in Engineering Management: The First Dirty Dozen with progressive per-chapter loading.",
+      "version": "1.0.0",
+      "license": "CC0-1.0",
+      "homepage": "https://msanvido.github.io/eng-managers-handbook/",
+      "repository": "https://github.com/msanvido/eng-managers-handbook",
+      "keywords": [
+        "engineering-management",
+        "leadership",
+        "handbook",
+        "startup",
+        "hiring",
+        "okrs",
+        "team-structure"
+      ]
+    }
+  ]
+}

@@ -23,6 +23,7 @@ import argparse
 import json
 import re
 import sys
+import zipfile
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
@@ -261,11 +262,11 @@ def render_reference_file(
     chapter: Chapter,
     src_dir: str,
     site_url: str,
+    src_rel_prefix: str = "../../../",
 ) -> str:
     """Render a minimal, content-free section pointer file for one chapter."""
     repo_src_path = f"{src_dir}/{chapter.rel_path}"
-    # Relative path from skills/<name>/references/<file>.md to repo root src/
-    rel_to_src = f"../../../{repo_src_path}"
+    rel_to_src = f"{src_rel_prefix}{repo_src_path}"
     raw_url = build_raw_url(src_dir, chapter.rel_path)
     web_url = build_web_url(site_url, chapter.rel_path)
 
@@ -358,8 +359,8 @@ def render_skill_md(book_title: str, site_url: str, chapters: List[Chapter]) -> 
     return "\n".join(lines)
 
 
-def build_expected_files(root: Path) -> Dict[Path, str]:
-    """Compute the complete map of {relative_path_from_skill_dir: content}."""
+def load_book_chapters(root: Path) -> Tuple[str, str, str, List[Chapter]]:
+    """Load book config and parsed chapter metadata from src/SUMMARY.md."""
     book_title, src_dir, site_url = read_book_config(root)
     src_root = root / src_dir
     summary_path = src_root / "SUMMARY.md"
@@ -382,7 +383,12 @@ def build_expected_files(root: Path) -> Dict[Path, str]:
                 sections=sections,
             )
         )
+    return book_title, src_dir, site_url, chapters
 
+
+def build_expected_files(root: Path) -> Dict[Path, str]:
+    """Compute the complete map of {relative_path_from_skill_dir: content}."""
+    book_title, src_dir, site_url, chapters = load_book_chapters(root)
     files: Dict[Path, str] = {
         Path("SKILL.md"): render_skill_md(book_title, site_url, chapters)
     }
@@ -391,6 +397,213 @@ def build_expected_files(root: Path) -> Dict[Path, str]:
             ch, src_dir=src_dir, site_url=site_url
         )
     return files
+
+
+def render_llms_txt(
+    book_title: str,
+    src_dir: str,
+    site_url: str,
+    chapters: List[Chapter],
+) -> str:
+    """Render a standard llms.txt index pointing to raw Markdown chapters."""
+    base_url = f"{GITHUB_PAGES_ORIGIN}{site_url}"
+    lines: List[str] = [
+        f"# {book_title}",
+        "",
+        "> A practical handbook for first-line engineering managers at early-stage startups (0-50 engineers), by Marco Sanvido.",
+        "",
+        "Load only the chapter and section needed rather than fetching every file.",
+        "",
+        "## Agent Skill & Integration Files",
+        "",
+        f"- [Agent Skill Index (SKILL.md)]({base_url}skill/SKILL.md): Minimal chapter index and progressive-loading instructions.",
+        f"- [Claude.ai / Cowork Skill Bundle (ZIP)]({base_url}skill/{SKILL_NAME}-skill.zip): Offline-capable skill archive with bundled chapters.",
+        f"- [OpenAPI Schema for ChatGPT Actions]({base_url}skill/openapi.json): Live read-only schema for Custom GPTs.",
+        "",
+    ]
+
+    last_part: Optional[str] = None
+    for ch in chapters:
+        if ch.part != last_part:
+            if last_part is not None:
+                lines.append("")
+            lines.append(f"## {ch.part}")
+            lines.append("")
+            last_part = ch.part
+        raw_url = build_raw_url(src_dir, ch.rel_path)
+        cue = chapter_topic_cue(ch)
+        lines.append(f"- [{ch.summary_title}]({raw_url}): {cue}")
+
+    lines.append("")
+    return "\n".join(lines)
+
+
+def render_openapi_json(
+    book_title: str,
+    src_dir: str,
+    site_url: str,
+    chapters: List[Chapter],
+) -> str:
+    """Render an OpenAPI 3.1 schema for ChatGPT Custom GPT Actions."""
+    raw_server = f"https://raw.githubusercontent.com/{REPO_SLUG}/{REPO_BRANCH}"
+    ref_files = [ch.ref_filename for ch in chapters]
+
+    root_files: List[str] = []
+    part_dirs: List[str] = []
+    part_files: List[str] = []
+    for ch in chapters:
+        p = Path(ch.rel_path)
+        if len(p.parts) == 1:
+            root_files.append(p.name)
+        elif len(p.parts) == 2:
+            if p.parts[0] not in part_dirs:
+                part_dirs.append(p.parts[0])
+            if p.parts[1] not in part_files:
+                part_files.append(p.parts[1])
+
+    paths: Dict[str, object] = {
+        f"/skills/{SKILL_NAME}/SKILL.md": {
+            "get": {
+                "operationId": "getSkillIndex",
+                "summary": "Get the minimal chapter index and usage instructions (SKILL.md).",
+                "x-openai-isConsequential": False,
+                "responses": {
+                    "200": {
+                        "description": "SKILL.md content",
+                        "content": {"text/plain": {"schema": {"type": "string"}}},
+                    }
+                },
+            }
+        },
+        f"/skills/{SKILL_NAME}/references/{{chapterFile}}": {
+            "get": {
+                "operationId": "getChapterSections",
+                "summary": "Get the section pointer map (headings, line ranges, anchors) for one chapter.",
+                "x-openai-isConsequential": False,
+                "parameters": [
+                    {
+                        "name": "chapterFile",
+                        "in": "path",
+                        "required": True,
+                        "schema": {"type": "string", "enum": ref_files},
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Chapter section pointer Markdown",
+                        "content": {"text/plain": {"schema": {"type": "string"}}},
+                    }
+                },
+            }
+        },
+    }
+
+    if root_files:
+        paths[f"/{src_dir}/{{file}}"] = {
+            "get": {
+                "operationId": "getRootChapter",
+                "summary": "Fetch a top-level handbook file (README.md or references.md).",
+                "x-openai-isConsequential": False,
+                "parameters": [
+                    {
+                        "name": "file",
+                        "in": "path",
+                        "required": True,
+                        "schema": {"type": "string", "enum": root_files},
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Chapter Markdown source",
+                        "content": {"text/plain": {"schema": {"type": "string"}}},
+                    }
+                },
+            }
+        }
+
+    if part_dirs and part_files:
+        paths[f"/{src_dir}/{{part}}/{{file}}"] = {
+            "get": {
+                "operationId": "getPartChapter",
+                "summary": "Fetch a handbook chapter Markdown file under foundations/, people/, or delivery/.",
+                "x-openai-isConsequential": False,
+                "parameters": [
+                    {
+                        "name": "part",
+                        "in": "path",
+                        "required": True,
+                        "schema": {"type": "string", "enum": part_dirs},
+                    },
+                    {
+                        "name": "file",
+                        "in": "path",
+                        "required": True,
+                        "schema": {"type": "string", "enum": part_files},
+                    },
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Chapter Markdown source",
+                        "content": {"text/plain": {"schema": {"type": "string"}}},
+                    }
+                },
+            }
+        }
+
+    spec = {
+        "openapi": "3.1.0",
+        "info": {
+            "title": book_title,
+            "version": "1.0.0",
+            "description": (
+                f"Read-only progressive access to {book_title} by Marco Sanvido "
+                f"({GITHUB_PAGES_ORIGIN}{site_url}). Always call getSkillIndex first, "
+                "then getChapterSections for the matching chapter, then fetch only the needed chapter."
+            ),
+        },
+        "servers": [{"url": raw_server}],
+        "paths": paths,
+    }
+    return json.dumps(spec, indent=2) + "\n"
+
+
+def build_skill_zip(
+    root: Path,
+    book_title: str,
+    src_dir: str,
+    site_url: str,
+    chapters: List[Chapter],
+    zip_path: Path,
+) -> None:
+    """Create a self-contained, offline-capable skill .zip for Claude.ai / Cowork."""
+    zip_path.parent.mkdir(parents=True, exist_ok=True)
+    fixed_dt = (2026, 1, 1, 0, 0, 0)
+
+    def write_entry(zf: zipfile.ZipFile, arcname: str, data: bytes) -> None:
+        info = zipfile.ZipInfo(filename=arcname, date_time=fixed_dt)
+        info.compress_type = zipfile.ZIP_DEFLATED
+        info.external_attr = 0o644 << 16
+        zf.writestr(info, data)
+
+    skill_md = render_skill_md(book_title, site_url, chapters)
+    with zipfile.ZipFile(zip_path, "w") as zf:
+        write_entry(zf, f"{SKILL_NAME}/SKILL.md", skill_md.encode("utf-8"))
+        for ch in chapters:
+            ref_md = render_reference_file(
+                ch, src_dir=src_dir, site_url=site_url, src_rel_prefix="../"
+            )
+            write_entry(
+                zf,
+                f"{SKILL_NAME}/references/{ch.ref_filename}",
+                ref_md.encode("utf-8"),
+            )
+        for ch in chapters:
+            src_bytes = (root / src_dir / ch.rel_path).read_bytes()
+            write_entry(
+                zf,
+                f"{SKILL_NAME}/{src_dir}/{ch.rel_path}",
+                src_bytes,
+            )
 
 
 def sync_directory(target_dir: Path, expected: Dict[Path, str], check_only: bool) -> Tuple[List[str], List[str]]:
@@ -464,6 +677,12 @@ def main(argv: Optional[List[str]] = None) -> int:
         help="Also copy the generated skill to this directory (e.g. book/skill)",
     )
     parser.add_argument(
+        "--publish-site",
+        type=Path,
+        default=None,
+        help="Publish skill/, skill zip, openapi.json, and llms.txt into built site dir (e.g. book)",
+    )
+    parser.add_argument(
         "--mdbook-preprocessor",
         action="store_true",
         help="Run in mdBook preprocessor mode",
@@ -507,6 +726,37 @@ def main(argv: Optional[List[str]] = None) -> int:
         print(
             f"Published skill to {args.publish_dir}: "
             f"{len(pub_changed)} written, {len(pub_removed)} removed."
+        )
+
+    if args.publish_site is not None:
+        site_dir = (
+            args.publish_site
+            if args.publish_site.is_absolute()
+            else (root / args.publish_site)
+        )
+        book_title, src_dir, site_url, chapters = load_book_chapters(root)
+        skill_out = site_dir / "skill"
+        sync_directory(skill_out, expected, check_only=False)
+
+        llms_path = site_dir / "llms.txt"
+        llms_path.write_text(
+            render_llms_txt(book_title, src_dir, site_url, chapters),
+            encoding="utf-8",
+        )
+
+        openapi_path = skill_out / "openapi.json"
+        openapi_path.write_text(
+            render_openapi_json(book_title, src_dir, site_url, chapters),
+            encoding="utf-8",
+        )
+
+        zip_path = skill_out / f"{SKILL_NAME}-skill.zip"
+        build_skill_zip(root, book_title, src_dir, site_url, chapters, zip_path)
+
+        print(
+            f"Published site assets to {args.publish_site}: "
+            f"llms.txt, skill/SKILL.md, skill/references/ ({len(chapters)} files), "
+            f"skill/openapi.json, skill/{zip_path.name}."
         )
 
     return 0

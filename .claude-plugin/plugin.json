@@ -1,0 +1,21 @@
+{
+  "name": "eng-managers-handbook",
+  "version": "1.0.0",
+  "description": "Answer engineering management questions grounded in Engineering Management: The First Dirty Dozen with progressive per-chapter loading.",
+  "author": {
+    "name": "Marco Sanvido",
+    "url": "https://github.com/msanvido"
+  },
+  "homepage": "https://msanvido.github.io/eng-managers-handbook/",
+  "repository": "https://github.com/msanvido/eng-managers-handbook",
+  "license": "CC0-1.0",
+  "keywords": [
+    "engineering-management",
+    "leadership",
+    "handbook",
+    "startup",
+    "hiring",
+    "okrs",
+    "team-structure"
+  ]
+}
