@@ -1,5 +1,12 @@
 # mdBook build output
 book/
 
+# Local agent/skill installs
+.agents/
+.claude/
+.continue/
+.hermes/
+skills-lock.json
+
 # macOS
 .DS_Store
