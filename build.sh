@@ -6,4 +6,5 @@ if ! command -v mdbook >/dev/null 2>&1; then
   exit 1
 fi
 
+python3 scripts/build_skill.py
 mdbook serve --open

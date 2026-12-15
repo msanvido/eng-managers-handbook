@@ -33,6 +33,9 @@ jobs:
       - name: Build with mdBook
         run: mdbook build
 
+      - name: Update and publish Agent Skill
+        run: python3 scripts/build_skill.py --publish-dir book/skill
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

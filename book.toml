@@ -13,3 +13,6 @@ preferred-dark-theme = "navy"
 additional-css = ["theme/custom.css"]
 additional-js = ["theme/mermaid-init.js"]
 site-url = "/eng-managers-handbook/"
+
+[preprocessor.skill]
+command = "python3 scripts/build_skill.py --mdbook-preprocessor"
