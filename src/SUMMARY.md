@@ -2,13 +2,13 @@
 
 [The First Dirty Dozen](README.md)
 
-# Part I — Foundations
+# Part I: Foundations
 
 - [I. Foundations](foundations/FOUNDATIONS.md)
   - [What Engineering Management Is](foundations/what-is-management.md)
   - [Your First 90 Days](foundations/first-90-days.md)
 
-# Part II — People & Teams
+# Part II: People & Teams
 
 - [II. People & Teams](people/PEOPLE.md)
   - [People Management Fundamentals](people/fundamentals.md)
@@ -16,7 +16,7 @@
   - [Performance & Development](people/performance-development.md)
   - [Team Structure & Organization Design](people/team-structure.md)
 
-# Part III — Building the Product
+# Part III: Building the Product
 
 - [III. Building the Product](delivery/DELIVERY.md)
   - [Product and Roadmap Management](delivery/product-roadmap.md)
@@ -27,4 +27,4 @@
 
 ---
 
-[Appendix — References](references.md)
+[Appendix: References](references.md)

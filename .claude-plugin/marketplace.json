@@ -5,7 +5,7 @@
     "name": "Marco Sanvido",
     "url": "https://github.com/msanvido"
   },
-  "description": "Agent skill for Engineering Management: The First Dirty Dozen — a practical handbook for first-line engineering managers at 0-50 engineer startups.",
+  "description": "Agent skill for Engineering Management: The First Dirty Dozen, a practical handbook for first-line engineering managers at 0-50 engineer startups.",
   "plugins": [
     {
       "name": "eng-managers-handbook",

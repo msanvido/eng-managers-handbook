@@ -335,7 +335,7 @@ def render_skill_md(book_title: str, site_url: str, chapters: List[Chapter]) -> 
         "Load **only** the chapter and section needed to answer the user's question:",
         "",
         "1. Pick the relevant chapter(s) from the index below and read **only** the matching pointer file under `references/`.",
-        "2. Each pointer file contains no book prose — only section titles, line ranges, and source pointers.",
+        "2. Each pointer file contains no book prose, only section titles, line ranges, and source pointers.",
         "3. Load **only** the relevant section(s) from the book source:",
         "   - **Local repository**: read the exact `Lstart-Lend` line range from the `Local source` path (`src/...`).",
         "   - **Standalone skill install** (no local `src/`): fetch the chapter's `Raw source` URL and read the relevant `#anchor` section.",
@@ -353,7 +353,7 @@ def render_skill_md(book_title: str, site_url: str, chapters: List[Chapter]) -> 
             lines.append(f"### {ch.part}")
             last_part = ch.part
         cue = chapter_topic_cue(ch)
-        lines.append(f"- [{ch.summary_title}](references/{ch.ref_filename}) — {cue}")
+        lines.append(f"- [{ch.summary_title}](references/{ch.ref_filename}): {cue}")
 
     lines.append("")
     return "\n".join(lines)

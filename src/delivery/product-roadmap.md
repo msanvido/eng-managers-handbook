@@ -2,16 +2,16 @@
 
 ## What makes a great product: the onion model
 
-The product — what ultimately reaches your customers — is a combination of multiple components, each playing an important role. Think of the product as an onion, with the core technology at the center. The core is often what teams focus on — it's the *pièce de résistance* and likely your competitive edge — but a solid core is necessary and not sufficient for a great product.
+The product, what ultimately reaches your customers, is a combination of multiple components, each playing an important role. Think of the product as an onion, with the core technology at the center. The core is often what teams focus on (it's the *pièce de résistance* and likely your competitive edge), but a solid core is necessary and not sufficient for a great product.
 
 Early on, you can get away with neglecting the outer layers, especially if your technology is groundbreaking or market demand is high. But as competitors emerge, those overlooked layers become significant liabilities. The companies that fail late do so because they neglected the outer layers for too long.
 
 <div class="book-diagram">
   <svg viewBox="0 0 640 340" width="600" height="318" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Product Onion Model">
     <rect x="20" y="16" width="600" height="308" rx="18" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
-    <text x="320" y="44" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#475569">OUTER LAYER: VELOCITY &amp; RELIABILITY — Observability · Releases · Feature Flags · Docs</text>
+    <text x="320" y="44" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#475569">OUTER LAYER: VELOCITY &amp; RELIABILITY (Observability · Releases · Feature Flags · Docs)</text>
     <rect x="65" y="64" width="510" height="236" rx="16" fill="#f0fdfa" stroke="#14b8a6" stroke-width="2"/>
-    <text x="320" y="94" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f766e">ENTERPRISE LAYER: SALES ENABLERS — SOC2 / Compliance · SSO / RBAC · API Versioning</text>
+    <text x="320" y="94" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f766e">ENTERPRISE LAYER: SALES ENABLERS (SOC2 / Compliance · SSO / RBAC · API Versioning)</text>
     <rect x="145" y="122" width="350" height="148" rx="14" fill="#eef2ff" stroke="#6366f1" stroke-width="2.5"/>
     <text x="320" y="186" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="700" fill="#1e1b4b">CORE TECHNOLOGY</text>
     <text x="320" y="212" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#4338ca">Your differentiation, models, &amp; novel IP</text>
@@ -58,7 +58,7 @@ See [Security and Compliance](#security-and-compliance) below for depth on this 
 *Implementation checklist:*
 - [ ] SSO integration (SAML 2.0, OAuth 2.0)
 - [ ] Role-based permissions (admin, editor, viewer minimum)
-- [ ] Audit logs — who did what, when
+- [ ] Audit logs (who did what, when)
 - [ ] Multi-tenant architecture with data isolation between customers
 - [ ] Session management and MFA support
 
@@ -71,7 +71,7 @@ See [Security and Compliance](#security-and-compliance) below for depth on this 
 *How to implement:*
 - Use a feature flag service (LaunchDarkly, Split.io, or a simple in-house toggle system).
 - Establish API versioning strategy from day one.
-- Document deprecation policy — minimum 6 months notice is a good default.
+- Document deprecation policy (minimum 6 months notice is a good default).
 
 **4. Documentation and guides**
 
@@ -172,7 +172,7 @@ Work closely with tech leads and architects. Your role: ensure the design is sou
 
 **Example design review process:**
 
-*Week 1: initial design — small group.*
+*Week 1: initial design (small group).*
 - Attendees: tech lead, 2-3 engineers working on it, architect.
 - Duration: 1-2 hours.
 - Output: high-level design document.
@@ -216,12 +216,12 @@ Feature flags? Phased rollout?
 What could go wrong?
 ```
 
-*Week 1: broader team review — async.*
+*Week 1: broader team review (async).*
 - Share design doc with full team.
 - Collect feedback in comments.
 - Identify dependencies and conflicts.
 
-*Week 2: final design — small group.*
+*Week 2: final design (small group).*
 - Address feedback.
 - Finalize the approach.
 
@@ -232,14 +232,14 @@ Only estimate after you have design feedback and understand dependencies. Estima
 <div class="callout callout-note">
 <div class="callout-title">Note</div>
 
-**Newtonian approximation for planning.** Don't try to produce a perfect timeline in one pass. Start with a coarse estimate, attach an explicit probability to it ("70% confident we hit 6 weeks, 90% confident on 8"), and refine over time as uncertainty collapses. A plan with attached confidence beats a plan with false precision — because it tells your stakeholders *what to worry about*, not just *when to expect it*.
+**Newtonian approximation for planning.** Don't try to produce a perfect timeline in one pass. Start with a coarse estimate, attach an explicit probability to it ("70% confident we hit 6 weeks, 90% confident on 8"), and refine over time as uncertainty collapses. A plan with attached confidence beats a plan with false precision, because it tells your stakeholders *what to worry about*, not just *when to expect it*.
 
 </div>
 
 <div class="callout callout-warning">
 <div class="callout-title">Warning</div>
 
-**Parkinson's Law** states: *"Work expands to fill the time available for its completion."* A colleague of mine once described projects as **gas particles** — given a fixed timeframe, a project will expand to occupy all of it. The job is to deliberately *compress* the project until the non-essential parts get squeezed out. Buffer is necessary; loose scope is not. The 30% buffer below is for unknowns, not for scope creep you could have cut.
+**Parkinson's Law** states: *"Work expands to fill the time available for its completion."* A colleague of mine once described projects as **gas particles**: given a fixed timeframe, a project will expand to occupy all of it. The job is to deliberately *compress* the project until the non-essential parts get squeezed out. Buffer is necessary; loose scope is not. The 30% buffer below is for unknowns, not for scope creep you could have cut.
 
 </div>
 
@@ -255,7 +255,7 @@ Only estimate after you have design feedback and understand dependencies. Estima
 
 **Total: 23 working days ≈ 4.5 weeks**
 
-Add buffer: **Ship target — 6 weeks** (30% buffer for unknowns).
+Add buffer: **6-week ship target** (30% buffer for unknowns).
 
 **Communicating the timeline:**
 - To PM: "We're targeting 6 weeks, assuming no major scope changes."
@@ -266,7 +266,7 @@ Add buffer: **Ship target — 6 weeks** (30% buffer for unknowns).
 
 The roadmap should be the **source of truth** for the entire company.
 
-**Principle**: if it's not on the roadmap, it's not happening. If it needs to happen, it goes on the roadmap — or something else comes off.
+**Principle**: if it's not on the roadmap, it's not happening. If it needs to happen, it goes on the roadmap, or something else comes off.
 
 ### Roadmap levels
 
@@ -381,12 +381,12 @@ The answer is not "no." The answer is "yes, through the right channel." If you b
 
 ## Organization and product strategy
 
-Team structure shapes product architecture. This is covered in depth in [Team Structure and Organization Design](../people/team-structure.md) — but the key observation applies here too:
+Team structure shapes product architecture. This is covered in depth in [Team Structure and Organization Design](../people/team-structure.md), but the key observation applies here too:
 
 - **Monolithic product → single team.** Everyone knows the whole codebase. Coordination is easy. Scales to ~10 engineers.
 - **Microservices → multiple teams.** Teams own specific services. Clear boundaries and contracts. Required for ~20+ engineers.
 
-If you're deciding on product architecture at the same time as team structure — which you often are during a restructure — treat it as one decision, not two. You'll end up living with whichever one you actually follow through on.
+If you're deciding on product architecture at the same time as team structure (which you often are during a restructure), treat it as one decision, not two. You'll end up living with whichever one you actually follow through on.
 
 ## Security and compliance
 
@@ -394,13 +394,13 @@ Security and compliance are outer layers of the Onion Model that every engineeri
 
 ### When each layer becomes urgent
 
-- **Always (day one):** Strong authentication (MFA), least-privilege access controls, secrets management, basic audit logging, and encryption in transit and at rest. These are free table stakes — shipping without them is malpractice.
+- **Always (day one):** Strong authentication (MFA), least-privilege access controls, secrets management, basic audit logging, and encryption in transit and at rest. These are free table stakes. Shipping without them is malpractice.
 - **When selling to enterprise (~$1M ARR):** **SOC2 Type I** (point-in-time controls), followed 6–12 months later by **SOC2 Type II** (controls operating over time). Start preparation 6–9 months before your first enterprise sales conversation, and use an automation platform (such as Vanta or Drata) rather than collecting evidence manually.
 - **When handling regulated data:** **GDPR** applies as soon as you have EU users (data minimization, 72-hour breach notification, erasure rights); **HIPAA** applies the moment you touch protected health information (BAAs, annual risk assessments); **PCI DSS** applies if you handle cardholder data directly (almost always avoid this by using Stripe or a similar processor).
 
 ### Five principles that hold up
 
-1. **Shared responsibility:** Most early-stage startups don't have a dedicated security team — you are the security team.
+1. **Shared responsibility:** Most early-stage startups don't have a dedicated security team. You are the security team.
 2. **Security by design:** Retrofitting security onto a system is 10x harder than building it in from the start.
 3. **Defense in depth:** Layer controls across code, infrastructure, data, and identity so no single failure is catastrophic.
 4. **Least privilege:** Grant minimal access to humans, services, and AI agents with write access, and run regular access reviews.

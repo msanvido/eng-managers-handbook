@@ -22,7 +22,7 @@ npx skills add msanvido/eng-managers-handbook -g
 
 ### Claude Cowork, Claude Desktop & Claude.ai
 
-- **Marketplace install (recommended — always up to date):**
+- **Marketplace install (recommended, always up to date):**
   - In **Claude Desktop / Cowork**: open **Customize → Plugins / Skills → Add Marketplace** and paste `https://github.com/msanvido/eng-managers-handbook`.
   - In **Claude Code**:
     ```text
@@ -107,4 +107,4 @@ mdbook build        # Build static site into ./book (also refreshes the Agent Sk
 
 ## License
 
-[CC0 1.0 Universal](LICENSE) — fork it, adapt it, and make it your own.
+[CC0 1.0 Universal](LICENSE). Fork it, adapt it, and make it your own.

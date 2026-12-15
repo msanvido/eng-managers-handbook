@@ -75,7 +75,7 @@ This section provides links to practical templates, frameworks, and resources fo
 ### Technical Debt and Engineering Metrics
 
 **Technical Debt Assessment**
-- [Riot Games: Taxonomy of Tech Debt](https://engineering.riotgames.com/news/taxonomy-tech-debt) - Impact, cost-to-fix, and *contagion* — the clearest treatment of how tech debt spreads
+- [Riot Games: Taxonomy of Tech Debt](https://engineering.riotgames.com/news/taxonomy-tech-debt) - Impact, cost-to-fix, and *contagion*, the clearest treatment of how tech debt spreads
 - [Technical Debt Quadrant](https://martinfowler.com/bliki/TechnicalDebtQuadrant.html) - Martin Fowler's framework
 
 **Engineering Metrics**

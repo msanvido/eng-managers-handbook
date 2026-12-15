@@ -7,9 +7,7 @@ This chapter covers the operational practices that turn "the team shipped the fe
 <div class="callout callout-note">
 <div class="callout-title">Note</div>
 
-*"Amateurs talk strategy and tactics. Professionals talk operations."*
-
-— often attributed to General Omar Bradley
+*"Amateurs talk strategy and tactics. Professionals talk operations."* (often attributed to General Omar Bradley)
 
 The quote's attribution is contested; the wisdom is not. The difference between a team that ships a great feature once and a team that ships great features reliably is almost entirely operational. It is the least glamorous part of the job and the most consequential.
 
@@ -24,9 +22,9 @@ The quote's attribution is contested; the wisdom is not. The difference between 
 - **Hotfixes**: as needed, any time.
 - **Major releases**: quarterly (coordinated with marketing).
 
-The specifics matter less than the predictability. Engineers need to know when their code reaches production so they can plan around it. Customers — internal and external — need to know when they can expect changes.
+The specifics matter less than the predictability. Engineers need to know when their code reaches production so they can plan around it. Customers (internal and external) need to know when they can expect changes.
 
-Every product has a **maximum sustainable speed of delivery to customers**. Ship faster than that and the bug rate in the field climbs until you're spending more time firefighting than building. Ship slower than that and the product is held back from customers who need it, competitors overtake you, and the team loses the feedback loop that keeps them sharp. Finding your team's sustainable speed — and operating at it, not above or below — is one of the quieter operational judgments a manager makes.
+Every product has a **maximum sustainable speed of delivery to customers**. Ship faster than that and the bug rate in the field climbs until you're spending more time firefighting than building. Ship slower than that and the product is held back from customers who need it, competitors overtake you, and the team loses the feedback loop that keeps them sharp. Finding your team's sustainable speed (and operating at it, not above or below) is one of the quieter operational judgments a manager makes.
 
 ### Feature flags
 
@@ -90,7 +88,7 @@ if (featureFlags.isEnabled('new-analytics-dashboard', user.id)) {
 
 ### Testing strategy
 
-The test pyramid is still the right default shape, even when most of your code is written with AI assistance (and especially then — see [Managing in the AI Era](../delivery/ai-era.md)).
+The test pyramid is still the right default shape, even when most of your code is written with AI assistance (and especially then; see [Managing in the AI Era](../delivery/ai-era.md)).
 
 <div class="book-diagram">
   <svg viewBox="0 0 520 260" width="480" height="240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Testing Pyramid: 60% Unit, 30% Integration, 10% E2E">
@@ -108,7 +106,7 @@ The test pyramid is still the right default shape, even when most of your code i
 - Test individual functions or classes.
 - Fast (milliseconds).
 - Run on every commit.
-- Target: 80%+ coverage on business logic — don't chase 100%, the last 20% is usually testing trivia.
+- Target: 80%+ coverage on business logic. Don't chase 100%; the last 20% is usually testing trivia.
 
 **Integration tests (30% of test effort):**
 - Test components working together.
@@ -120,7 +118,7 @@ The test pyramid is still the right default shape, even when most of your code i
 - Test critical user flows.
 - Slow (minutes).
 - Run before production deployment.
-- Keep minimal — they're the most brittle tests you own.
+- Keep minimal. They're the most brittle tests you own.
 
 ### Example testing guidelines
 
@@ -204,7 +202,7 @@ A few models that work:
 2. **Bonus.** $500-1000/week on-call stipend.
 3. **Hybrid.** Half-day off + $250/week.
 
-The amount matters less than having *something*. "On-call is part of the job" is true and insufficient — it's also part of the job that happens at 2 AM on a Saturday, and people remember that.
+The amount matters less than having *something*. "On-call is part of the job" is true and insufficient. It's also part of the job that happens at 2 AM on a Saturday, and people remember that.
 
 ### Reducing on-call burden
 
@@ -237,7 +235,7 @@ The on-call rotation is also one of the best places to build judgment in mid-lev
 
 ### Choosing the right methodology
 
-**Scrum** — best for: teams with predictable cadence, well-defined features.
+**Scrum:** best for teams with predictable cadence, well-defined features.
 
 *Key elements:*
 - 2-week sprints.
@@ -250,12 +248,12 @@ The on-call rotation is also one of the best places to build judgment in mid-lev
 - Stakeholders want predictable delivery.
 - Team is comfortable with the ceremony overhead.
 
-**Kanban** — best for: support teams, continuous flow, unpredictable work.
+**Kanban:** best for support teams, continuous flow, unpredictable work.
 
 *Key elements:*
 - Visualize the workflow.
 - Limit work in progress (WIP).
-- Continuous delivery — no sprints.
+- Continuous delivery (no sprints).
 - Pull system.
 
 *When it works:*
@@ -263,13 +261,13 @@ The on-call rotation is also one of the best places to build judgment in mid-lev
 - Priorities change frequently.
 - Continuous deployment.
 
-**Hybrid** — what most teams actually do.
+**Hybrid:** what most teams actually do.
 
 *Example:*
 - 2-week sprints (Scrum-like structure).
 - Kanban board for visualization.
 - WIP limits to prevent context switching.
-- Flexible on ceremonies — skip what doesn't add value.
+- Flexible on ceremonies: skip what doesn't add value.
 
 ### Making agile work
 
@@ -281,14 +279,14 @@ The on-call rotation is also one of the best places to build judgment in mid-lev
 - Small team (<5)? Skip formal sprint planning.
 - Distributed team? Async standups work fine.
 - Firefighting a lot? Kanban is probably better than Scrum.
-- AI-assisted team shipping in smaller increments? Continuous flow beats fixed sprints — see [Managing in the AI Era](../delivery/ai-era.md).
+- AI-assisted team shipping in smaller increments? Continuous flow beats fixed sprints (see [Managing in the AI Era](../delivery/ai-era.md)).
 
 **Measure what matters (DORA metrics):**
-- **Deployment frequency** — how often you ship to production.
-- **Lead time for changes** — time from commit to production.
-- **Mean time to recovery (MTTR)** — how long it takes to recover from failures.
-- **Change failure rate** — percentage of deployments causing production incidents.
-- **Team satisfaction** — the leading indicator for the other four.
+- **Deployment frequency:** how often you ship to production.
+- **Lead time for changes:** time from commit to production.
+- **Mean time to recovery (MTTR):** how long it takes to recover from failures.
+- **Change failure rate:** percentage of deployments causing production incidents.
+- **Team satisfaction:** the leading indicator for the other four.
 
 ### CI/CD and DevOps fundamentals
 
@@ -305,7 +303,7 @@ Practices that hold up at 0–50 engineers:
 <div class="callout callout-highlight">
 <div class="callout-title">Key Takeaways</div>
 
-- **Ship predictably:** Establish a steady release cadence and use feature flags for gradual rollouts — and remove old flags within 2–4 weeks so they don't become dead-code debt.
+- **Ship predictably:** Establish a steady release cadence, use feature flags for gradual rollouts, and remove old flags within 2–4 weeks so they don't become dead-code debt.
 - **Follow the test pyramid (60/30/10):** Invest heavily in fast unit tests, target integration tests at boundaries, and keep brittle E2E tests to critical user paths.
 - **Keep CI fast and automated:** Target under 10 minutes for core CI feedback, enforce hard quality gates, and track the four DORA metrics alongside team satisfaction.
 - **Make on-call sustainable:** Pair primary/secondary rotations with fair compensation (time off or stipend) and fix recurring interrupt sources.
