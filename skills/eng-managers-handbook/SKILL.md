@@ -33,7 +33,7 @@ Load **only** the chapter and section needed to answer the user's question:
 ## Chapter Index
 
 ### Overview
-- [The First Dirty Dozen](references/overview.md) — Why this book exists; Who this is for; How to use it; What's inside; A note to new managers
+- [The First Dirty Dozen](references/overview.md) — Why this book exists; Who this is for; How to use it; What's inside; Use it with your AI agent; A note to new managers
 
 ### Part I — Foundations
 - [I. Foundations](references/foundations-overview.md) — Part overview

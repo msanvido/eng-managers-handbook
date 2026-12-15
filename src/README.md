@@ -53,6 +53,22 @@ This is a living document. As your organization grows and evolves, adapt these p
 
 </div>
 
+## Use it with your AI agent
+
+You can connect this handbook to your AI coding agent (Claude Code, Antigravity, Codex, Cursor, or any tool that supports the [Agent Skills](https://agentskills.io) standard):
+
+```bash
+npx skills add msanvido/eng-managers-handbook
+```
+
+Once installed, ask your agent management questions naturally — for example:
+
+- *"Using the eng-managers-handbook skill, how should I structure my first 90 days inheriting an existing team?"*
+- *"What does the handbook say about handling compensation inversion?"*
+- *"Review my draft PIP plan against the handbook's PIP principles."*
+
+The skill is built for progressive loading: your agent reads a minimal index ([SKILL.md](https://msanvido.github.io/eng-managers-handbook/skill/SKILL.md)), looks up the exact section pointer for the relevant chapter, and loads **only** that section into context instead of the whole book. You can also browse the skill files directly [on GitHub](https://github.com/msanvido/eng-managers-handbook/tree/main/skills/eng-managers-handbook).
+
 ## A note to new managers
 
 Managing people is hard, and the mistakes can have lasting impact. Unlike product development, you cannot A/B test management decisions — so learning from other people's experience matters more than usual. That's most of what this book is.
