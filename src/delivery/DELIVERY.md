@@ -4,7 +4,7 @@
 
 <p class="part-index__lede">You are accountable for what the team ships and when. Not what gets built — that's Product's call — but who builds it, how, and when it lands.</p>
 
-Building the product is the part of the job that's most visible to everyone outside engineering. It's also the part that new managers are most likely to over-index on, because the signals are clear and the feedback is fast. Don't let the visibility mislead you: the work in [Part II — People & Teams](../people/README.md) is the one that determines whether this part succeeds.
+Building the product is the part of the job that's most visible to everyone outside engineering. It's also the part that new managers are most likely to over-index on, because the signals are clear and the feedback is fast. Don't let the visibility mislead you: the work in [Part II — People & Teams](../people/PEOPLE.md) is the one that determines whether this part succeeds.
 
 ## What this part covers
 

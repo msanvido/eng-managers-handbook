@@ -105,9 +105,11 @@ def slugify_heading(title: str, seen: Dict[str, int]) -> str:
 def make_ref_filename(rel_path: str) -> str:
     """Map a src-relative path to a collision-free filename in references/."""
     p = Path(rel_path)
-    parts = list(p.with_suffix("").parts)
-    if parts[-1].lower() == "readme":
+    parts = [part.lower() for part in p.with_suffix("").parts]
+    if parts[-1] == "readme":
         parts[-1] = "overview"
+    elif len(parts) >= 2 and parts[-1] == parts[-2]:
+        parts = parts[:-1]
     return "-".join(parts) + ".md"
 
 

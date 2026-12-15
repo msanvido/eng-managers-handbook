@@ -33,22 +33,22 @@ Load **only** the chapter and section needed to answer the user's question:
 ## Chapter Index
 
 ### Overview
-- [The First Dirty Dozen](references/overview.md) — Why this book exists; Who this is for; How to use it; What's inside; Use it with your AI agent; A note to new managers
+- [The First Dirty Dozen](references/overview.md) — Why this book exists; Who this is for; How to use it; What's inside; A note to new managers
 
 ### Part I — Foundations
-- [I. Foundations](references/foundations-overview.md) — Part overview
+- [I. Foundations](references/foundations.md) — Part overview
 - [What Engineering Management Is](references/foundations-what-is-management.md) — The job, in one sentence; What managers actually do; Leadership style; The management trap: drifting from the work; How this book is organized
 - [Your First 90 Days](references/foundations-first-90-days.md) — Inherited team vs. built team; The 30/60/90 shape; The mistakes that are hard to walk back; Setting up the habits you'll keep for years; When the 90 days are up
 
 ### Part II — People & Teams
-- [II. People & Teams](references/people-overview.md) — Part overview
+- [II. People & Teams](references/people.md) — Part overview
 - [People Management Fundamentals](references/people-fundamentals.md) — The job, stated plainly; Building a strength map; Building relationships and reading dynamics; Balancing the workload; Fostering growth; Remote and distributed teams; Team dynamics, cohesion, and inclusion; Difficult conversations; Monitoring and feedback; The tech lead partnership
 - [The People Lifecycle: Hiring, Onboarding, and Departures](references/people-people-lifecycle.md) — Hiring; Giving offers; Understanding options and RSUs; Onboarding; Attrition
 - [Performance & Development](references/people-performance-development.md) — Performance reviews; OKRs (Objectives and Key Results); Professional development and growth; Leveling and promotions; Performance bonuses and recognition; Compensation and budgets; Burnout — theirs and yours; Reassignments; Performance Improvement Plans (PIPs); Separation
 - [Team Structure & Organization Design](references/people-team-structure.md) — The core engineering split: product, platform, support; Common organization models; Organizational evolution; How to choose (and re-choose) a structure; Transitioning between structures
 
 ### Part III — Building the Product
-- [III. Building the Product](references/delivery-overview.md) — Part overview
+- [III. Building the Product](references/delivery.md) — Part overview
 - [Product and Roadmap Management](references/delivery-product-roadmap.md) — What makes a great product: the onion model; The who, how, when framework; The roadmap; The PM / Engineering / Sales triangle; Organization and product strategy; Security and compliance
 - [Project Execution](references/delivery-project-execution.md) — Code repository; Design doc repository; Issue and project tracking; Postmortems; Technical debt management; Decision making
 - [Engineering Operations](references/delivery-eng-operations.md) — Releases and deployment; Quality and testing; On-call management; Agile methodologies

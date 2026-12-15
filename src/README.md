@@ -40,9 +40,9 @@ Fork it. Adapt it. Disagree with it. Management is not about copying someone els
 
 The book is organized into three parts, in the order you'll actually need them:
 
-- **Part I — [Foundations](foundations/README.md)**: What management is, what it isn't, and how to survive your first 90 days.
-- **Part II — [People & Teams](people/README.md)**: Fundamentals, hiring, onboarding, performance, compensation, development, and how to structure teams so the work actually flows.
-- **Part III — [Building the Product](delivery/README.md)**: Product and roadmap, project execution, engineering operations (CI/CD, testing, on-call), security and compliance, communication, and managing in the AI era.
+- **Part I — [Foundations](foundations/FOUNDATIONS.md)**: What management is, what it isn't, and how to survive your first 90 days.
+- **Part II — [People & Teams](people/PEOPLE.md)**: Fundamentals, hiring, onboarding, performance, compensation, development, and how to structure teams so the work actually flows.
+- **Part III — [Building the Product](delivery/DELIVERY.md)**: Product and roadmap, project execution, engineering operations (CI/CD, testing, on-call), security and compliance, communication, and managing in the AI era.
 
 Plus a [References](references.md) appendix with every book, framework, and tool I found worth pointing to.
 
@@ -52,22 +52,6 @@ Plus a [References](references.md) appendix with every book, framework, and tool
 This is a living document. As your organization grows and evolves, adapt these principles accordingly. Embrace change, continuously strive for improvement, and feel free to fork this handbook to meet your own context.
 
 </div>
-
-## Use it with your AI agent
-
-You can connect this handbook to your AI coding agent (Claude Code, Antigravity, Codex, Cursor, or any tool that supports the [Agent Skills](https://agentskills.io) standard):
-
-```bash
-npx skills add msanvido/eng-managers-handbook
-```
-
-Once installed, ask your agent management questions naturally — for example:
-
-- *"Using the eng-managers-handbook skill, how should I structure my first 90 days inheriting an existing team?"*
-- *"What does the handbook say about handling compensation inversion?"*
-- *"Review my draft PIP plan against the handbook's PIP principles."*
-
-The skill is built for progressive loading: your agent reads a minimal index ([SKILL.md](https://msanvido.github.io/eng-managers-handbook/skill/SKILL.md)), looks up the exact section pointer for the relevant chapter, and loads **only** that section into context instead of the whole book. You can also browse the skill files directly [on GitHub](https://github.com/msanvido/eng-managers-handbook/tree/main/skills/eng-managers-handbook).
 
 ## A note to new managers
 
